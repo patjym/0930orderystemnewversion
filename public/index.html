@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0930 Coffee Co. | Good Coffee, Good Mood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ CUSTOMER NAVIGATION ============ -->
+  <header class="navbar" id="navbar">
+    <a class="brand" href="#home">
+      <span class="mark" aria-hidden="true">09<br>30</span>
+      <span>
+        <strong>0930 Coffee Co.</strong>
+        <small>Good coffee, good mood</small>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#menu" data-nav="menu">Menu</a>
+      <a href="#track" data-nav="track">Track order</a>
+      <a href="#login" data-nav="login">Staff login</a>
+      <a href="#checkout" data-nav="checkout" class="nav-cart">Cart (<span id="cartCount">0</span>)</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HOME ============ -->
+    <section class="page" data-page="home">
+      <div class="hero">
+        <div>
+          <h1>Good coffee,<br>good mood.</h1>
+          <p>Freshly brewed, made for you. Order here and track it live.</p>
+          <div class="row">
+            <a class="btn btn-accent btn-big" href="#menu">Order coffee</a>
+            <a class="btn btn-outline-light btn-big" href="#track">Track my order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <h2>Our best sellers</h2>
+        <div class="best-grid" id="bestSellers"></div>
+      </div>
+
+      <div class="band">
+        <h2>How to order</h2>
+        <ol class="steps card">
+          <li><b>1</b><div><h3>Pick your drink</h3><p>Browse the menu and add your favorites to the cart.</p></div></li>
+          <li><b>2</b><div><h3>Place your order</h3><p>Choose Cash, GCash or Card and get your order number.</p></div></li>
+          <li><b>3</b><div><h3>Track it live</h3><p>Watch your order go from Pending to Ready.</p></div></li>
+        </ol>
+      </div>
+
+      <footer class="footer">
+        <strong>0930 Coffee Co.</strong>
+        <span>Good coffee, good mood.</span>
+      </footer>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="page" data-page="menu">
+      <div class="menu-layout">
+        <div>
+          <h1 class="page-title">Menu</h1>
+          <div class="toolbar">
+            <div class="row" role="group" aria-label="Menu section">
+              <button type="button" class="chip" data-section="BEVERAGE">Beverages</button>
+              <button type="button" class="chip" data-section="FOOD">Food</button>
+            </div>
+            <label class="search">Search
+              <input type="search" id="search" autocomplete="off">
+            </label>
+          </div>
+          <div class="row cat-chips" id="catChips" role="group" aria-label="Category"></div>
+          <div id="menuItems"></div>
+        </div>
+
+        <aside class="ticket cart-side" aria-label="Your cart">
+          <h2>Your cart</h2>
+          <div class="cart-rows"></div>
+          <div class="cart-total"><span>Total</span><strong class="cart-sum"></strong></div>
+          <button type="button" class="btn btn-primary btn-big btn-block" data-action="go-checkout">Checkout</button>
+          <button type="button" class="btn btn-quiet btn-block" data-action="clear-cart">Clear cart</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ CHECKOUT ============ -->
+    <section class="page" data-page="checkout">
+      <div class="wrap">
+        <h1 class="page-title">Checkout</h1>
+
+        <div class="ticket empty" id="checkoutEmpty">
+          <h2>Your cart is empty</h2>
+          <p class="muted">Add a drink or a snack from the menu first.</p>
+          <a class="btn btn-primary btn-big" href="#menu">Browse the menu</a>
+        </div>
+
+        <div class="two-col" id="checkoutForm">
+          <div class="ticket">
+            <h2>Order summary</h2>
+            <div class="cart-rows"></div>
+            <div class="cart-total"><span>Total</span><strong class="cart-sum"></strong></div>
+          </div>
+
+          <form class="card" id="orderForm">
+            <h2>Your details</h2>
+            <label class="field">Name (optional)
+              <input type="text" id="customerName" maxlength="60" autocomplete="name">
+            </label>
+            <fieldset>
+              <legend>Payment method</legend>
+              <div class="pay-tiles">
+                <label><input type="radio" name="pay" value="Cash" checked><span><b>Cash</b>Pay at counter</span></label>
+                <label><input type="radio" name="pay" value="GCash"><span><b>GCash</b>Marked paid</span></label>
+                <label><input type="radio" name="pay" value="Card"><span><b>Card</b>Pay at counter</span></label>
+              </div>
+              <p class="muted small">GCash orders are marked as paid right away.</p>
+            </fieldset>
+            <div class="cart-total"><span>Total to pay</span><strong class="cart-sum"></strong></div>
+            <button type="submit" class="btn btn-primary btn-big btn-block">Place order</button>
+            <div class="split">
+              <a class="btn btn-secondary" href="#menu">Back to menu</a>
+              <button type="button" class="btn btn-quiet" data-action="clear-cart">Clear cart</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRACK ORDER ============ -->
+    <section class="page" data-page="track">
+      <div class="track">
+        <h1 class="page-title">Track your order</h1>
+        <p class="muted">Enter your order number, for example #1001. The status updates by itself.</p>
+        <form id="trackForm" class="row center">
+          <input type="text" id="orderNumber" inputmode="numeric" aria-label="Order number" placeholder="#1001">
+          <button type="submit" class="btn btn-primary">Track order</button>
+        </form>
+        <div id="recentOrders" class="row center"></div>
+        <p id="trackMessage" class="error" role="alert"></p>
+        <div id="trackResult"></div>
+      </div>
+    </section>
+
+    <!-- ============ STAFF LOGIN ============ -->
+    <section class="page" data-page="login">
+      <div class="login">
+        <div class="login-brand">
+          <div class="clock" aria-hidden="true">09:30</div>
+          <strong>0930 Coffee Co.</strong>
+          <span>Orders, payments and sales</span>
+        </div>
+        <form id="loginForm">
+          <h1>Staff login</h1>
+          <p class="muted">For staff and admin only.</p>
+          <label class="field">Username
+            <input type="text" id="username" autocomplete="username" required>
+          </label>
+          <label class="field">Password
+            <input type="password" id="password" autocomplete="current-password" required>
+          </label>
+          <p id="loginMessage" class="error" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-big btn-block">Log in</button>
+          <button type="button" class="btn btn-quiet btn-block" data-action="forgot">Forgot password?</button>
+          <a class="btn btn-quiet btn-block" href="#home">Back to home</a>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ STAFF DASHBOARD ============ -->
+    <section class="page" data-page="dashboard">
+      <header class="dash-bar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">09<br>30</span>
+          <h1>Staff dashboard</h1>
+        </div>
+        <div class="row">
+          <span id="who"></span>
+          <span id="updated"></span>
+          <button type="button" class="btn btn-glass" data-action="change-password">Change password</button>
+          <button type="button" class="btn btn-glass" data-action="walkin">New walk-in order</button>
+          <button type="button" class="btn btn-glass" data-action="refresh">Refresh</button>
+          <button type="button" class="btn btn-danger-dark admin-only" data-action="reset">Reset orders &amp; payments</button>
+          <button type="button" class="btn btn-accent" data-action="logout">Log out</button>
+        </div>
+      </header>
+
+      <div class="dash-body">
+        <dl class="stats card">
+          <div><dt>Today's orders</dt><dd id="statTodayOrders">0</dd></div>
+          <div><dt>Today's sales</dt><dd id="statTodaySales" class="c-green"></dd></div>
+          <div class="admin-only"><dt>Total sales</dt><dd id="statTotalSales" class="c-green"></dd></div>
+          <div><dt>Pending orders</dt><dd id="statPending" class="c-orange">0</dd></div>
+          <div><dt>Unpaid balance</dt><dd id="statUnpaid" class="c-red"></dd></div>
+        </dl>
+
+        <section class="card report admin-only" aria-label="Sales report">
+          <div class="report-head">
+            <h2>Sales report</h2>
+            <div class="row" id="reportTabs" role="group" aria-label="Report period"></div>
+          </div>
+          <dl class="report-sum">
+            <div><dt id="repSalesLabel">Sales</dt><dd id="repSales" class="c-green"></dd></div>
+            <div><dt>Paid orders</dt><dd id="repOrders"></dd></div>
+            <div><dt>Average order</dt><dd id="repAvg"></dd></div>
+            <div><dt id="repChangeLabel">Change</dt><dd id="repChange"></dd></div>
+          </dl>
+          <div class="report-main">
+            <div class="chart" id="repChart" role="img" aria-label="Sales chart"></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th id="repPeriodHead">Period</th><th>Orders</th><th>Sales</th></tr></thead>
+                <tbody id="repBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="muted small">Sales count paid orders only. Unpaid and refunded orders are left out.</p>
+        </section>
+
+        <div class="dash-grid">
+          <div class="card orders-card">
+            <h2>Orders</h2>
+            <div class="row" id="orderFilters" role="group" aria-label="Show orders"></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Order #</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Payment</th></tr></thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+            <div class="row">
+              <button type="button" class="btn btn-primary btn-small" data-action="next-status">Next status</button>
+              <button type="button" class="btn btn-secondary btn-small admin-only" data-action="set-status">Set status...</button>
+              <button type="button" class="btn btn-secondary btn-small" data-action="details">Details</button>
+              <span class="muted small">Double-click an order to see its items.</span>
+            </div>
+          </div>
+
+          <div class="dash-side">
+            <div class="card">
+              <h2>Payments</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ID</th><th>Order #</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+                  <tbody id="paymentsBody"></tbody>
+                </table>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-primary btn-small" data-action="mark-paid">Mark paid</button>
+                <button type="button" class="btn btn-danger btn-small admin-only" data-action="refund">Refund</button>
+                <button type="button" class="btn btn-secondary btn-small admin-only" data-action="set-payment">Set status...</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Top sellers</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Item</th><th>Sold</th></tr></thead>
+                  <tbody id="topBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card admin-only">
+              <h2>Accounts</h2>
+              <p class="muted small">Staff forgot their password? Set a new one here and tell them. You can change your own with &ldquo;Change password&rdquo; at the top.</p>
+              <div class="row"><button type="button" class="btn btn-secondary btn-small" data-action="reset-staff-password">Set new staff password</button></div>
+            </div>
+
+            <div class="card">
+              <h2>Menu availability</h2>
+              <p class="muted small">Switch items to Sold out when they run out. Admins can also change prices.</p>
+              <div class="table-wrap" id="menuAdminWrap">
+                <table>
+                  <thead><tr><th>Item</th><th>Price</th><th>Status</th></tr></thead>
+                  <tbody id="menuAdminBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- One pop-up used for messages and choices -->
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <form method="dialog">
+      <h2 id="dialogTitle"></h2>
+      <div id="dialogBody"></div>
+      <div class="dialog-buttons" id="dialogButtons"></div>
+    </form>
+  </dialog>
+
+  <!-- Receipt shown only when printing -->
+  <div id="receipt" aria-hidden="true"></div>
+
+  <noscript><p class="noscript">Please turn on JavaScript to order.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
